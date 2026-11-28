@@ -20,3 +20,12 @@ export function iconButton(svg: string, label: string, onPress: () => void, cls 
   btn.addEventListener('click', onPress);
   return btn;
 }
+
+/** Captures a pointer to an element, ignoring pointers the browser no longer tracks. */
+export function capture(el: Element, pointerId: number) {
+  try {
+    el.setPointerCapture(pointerId);
+  } catch {
+    // The pointer already ended; nothing to capture.
+  }
+}

@@ -1,6 +1,6 @@
 import type { GameDef, GameHost, GameInstance } from '../../shell/types';
 import type { Store } from '../../shell/storage';
-import { h, iconButton } from '../../ui/dom';
+import { capture, h, iconButton } from '../../ui/dom';
 import { ICONS, tierIcon } from '../../ui/icons';
 import { pixelSvg } from '../../ui/pixel';
 import { counter } from '../../ui/segment';
@@ -368,7 +368,7 @@ function mount(host: GameHost): GameInstance {
       selected = sq;
       render();
       drag.el = squares[viewIndex(sq)].querySelector<HTMLElement>('.ck-piece');
-      board.setPointerCapture(e.pointerId);
+      capture(board, e.pointerId);
     }
   };
   const onMove = (e: PointerEvent) => {

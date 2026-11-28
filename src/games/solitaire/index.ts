@@ -1,6 +1,6 @@
 import type { GameDef, GameHost, GameInstance } from '../../shell/types';
 import type { Store } from '../../shell/storage';
-import { h, iconButton } from '../../ui/dom';
+import { capture, h, iconButton } from '../../ui/dom';
 import { ICONS } from '../../ui/icons';
 import { counter } from '../../ui/segment';
 import { cardFace, FAST_FORWARD, miniCards, RECYCLE, SOLITAIRE_ICON, SUIT_GHOSTS } from './cards';
@@ -338,7 +338,7 @@ function mount(host: GameHost): GameInstance {
       id: e.pointerId, from: where, cards, x0: e.clientX, y0: e.clientY,
       starts: cards.map((c) => readXY(cardEls[c])), moved: false,
     };
-    table.setPointerCapture(e.pointerId);
+    capture(table, e.pointerId);
   };
 
   const onMove = (e: PointerEvent) => {

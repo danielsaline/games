@@ -1,0 +1,14 @@
+.bb-slot { display: flex; align-items: center; gap: 6px; }
+.bb-badge { width: 22px; height: 18px; display: grid; place-items: center; }
+.bb-badge svg { width: 22px; height: auto; }
+.bb-bottom { justify-content: space-between; }
+.bb-group { display: flex; gap: 6px; align-items: center; }
+.bb-group[hidden] { display: none; }
+.bb-mode svg { width: 24px; height: auto; }
+
+.bb-canvas {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  image-rendering: pixelated;
+}

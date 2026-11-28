@@ -1,6 +1,6 @@
 import type { GameDef, GameHost, GameInstance } from '../../shell/types';
 import type { Store } from '../../shell/storage';
-import { h, iconButton } from '../../ui/dom';
+import { capture, h, iconButton } from '../../ui/dom';
 import { ICONS, tierIcon } from '../../ui/icons';
 import { pixelSvg } from '../../ui/pixel';
 import { counter } from '../../ui/segment';
@@ -239,7 +239,7 @@ function mount(host: GameHost): GameInstance {
       i, id: e.pointerId, start: b.h ? e.clientX : e.clientY, from: pos[i], lo, hi,
       cellPx: grid.clientWidth / N, value: pos[i],
     };
-    el.setPointerCapture(e.pointerId);
+    capture(el, e.pointerId);
     el.classList.add('dragging');
   };
   const onMove = (e: PointerEvent) => {
