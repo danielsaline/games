@@ -99,12 +99,13 @@ Home-screen name: **Games**. Hosted on GitHub Pages.
 - **Look:** bevelled grey and coloured blocks rather than wood, to match the theme.
 
 ### 5.4 Solitaire (Klondike)
-- **Options:** draw 1 / draw 3; unlimited passes through the stock.
-- **Input:** drag cards or stacks; tapping a card auto-moves it to the best legal spot; double-tap sends it to the foundation.
-- **Extras:** unlimited undo; auto-complete appears once every card is face up; "winnable deals only" toggle (deals checked by a solver in a worker, from a pre-generated seed list).
-- **Win:** the classic bouncing card cascade on canvas.
-- **Toolbar:** timer · moves · undo · new. No points scoring.
-- **Stats:** games played and won, win %, best time, fewest moves.
+- **Options:** draw 1 / draw 3 (toggle in the bottom bar; applies to an untouched deal at once, otherwise from the next deal); unlimited passes through the stock.
+- **Input:** drag cards or stacks; tapping a card sends it to the best legal spot (foundation first, then a move that uncovers a face-down card).
+- **Extras:** unlimited undo (a new deal is undoable too); a finish button enables once every card is face up.
+- **Later:** "winnable deals only" toggle (needs a solver and a pre-checked seed list).
+- **Win:** the classic bouncing card cascade on canvas; tap to skip.
+- **Toolbar:** moves · new · timer. No points scoring.
+- **Stats:** games played and won, best time, fewest moves.
 
 ### 5.5 2048
 - 4×4 board, swipe (or arrow keys) to slide and merge, with standard 90% 2s / 10% 4s spawns.

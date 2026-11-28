@@ -1,0 +1,99 @@
+.sol-bottom { justify-content: space-between; }
+.sol-group { display: flex; gap: 6px; }
+
+.sol-table {
+  position: absolute;
+  inset: 0;
+  background: #008000;
+  /* subtle felt dither */
+  background-image: conic-gradient(rgba(0,0,0,0.08) 25%, transparent 0 50%, rgba(0,0,0,0.08) 0 75%, transparent 0);
+  background-size: 4px 4px;
+  box-shadow: var(--sunken);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.sol-slot, .card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cw);
+  height: var(--ch);
+}
+
+.sol-slot {
+  border: 2px solid #004000;
+  background: rgba(0, 0, 0, 0.12);
+  display: grid;
+  place-items: center;
+}
+.sol-ghost { width: 46%; opacity: 0.5; }
+.sol-recycle { width: 50%; opacity: 0; }
+.sol-stock.empty .sol-recycle { opacity: 0.6; }
+.sol-stock { cursor: pointer; }
+
+.card {
+  transition: transform 120ms steps(3, end);
+  cursor: pointer;
+}
+.instant .card { transition: none; }
+.card.dragging { transition: none; }
+
+.card-face, .card-back {
+  position: absolute;
+  inset: 0;
+  /* clipped corners instead of rounded ones */
+  clip-path: polygon(2px 0, calc(100% - 2px) 0, 100% 2px, 100% calc(100% - 2px), calc(100% - 2px) 100%, 2px 100%, 0 calc(100% - 2px), 0 2px);
+}
+
+.card-face {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #000;
+}
+.card-corner {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: calc(var(--cw) * 0.26);
+}
+.card-rank {
+  font-size: calc(var(--cw) * 0.26);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+.card-suit { width: calc(var(--cw) * 0.2); height: calc(var(--cw) * 0.2); }
+.card-pip {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 14%;
+  aspect-ratio: 1;
+}
+.red .card-rank { color: #ff0000; }
+.black .card-rank { color: #000; }
+
+.card-back {
+  display: none;
+  background-color: #000080;
+  background-image: conic-gradient(#0000ff 25%, transparent 0 50%, #0000ff 0 75%, transparent 0);
+  background-size: 4px 4px;
+  box-shadow: inset 0 0 0 1px #000, inset 0 0 0 3px #fff;
+}
+.card.down .card-back { display: block; }
+.card.down .card-face { display: none; }
+
+.sol-cascade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  image-rendering: pixelated;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+}
