@@ -121,13 +121,13 @@ Home-screen name: **Games**. Hosted on GitHub Pages.
 - **Toolbar:** timer · difficulty · pencil · undo · hint.
 
 ### 5.7 Mahjong solitaire (tile matching)
-- Remove pairs of matching tiles that are free (nothing on top, and an open left or right side).
-- **Layouts:** the traditional "turtle" pyramid plus 3–4 smaller layouts that fit portrait better.
-- **Deals:** always solvable, built in reverse by placing pairs. Shuffle when stuck.
-- **Tiles:** original pixel-art SVG tiles for all 144 (Unicode mahjong glyphs render unreliably on iOS).
-- **Input:** tap one tile, then its match. Blocked tiles are dimmed slightly.
+- Remove pairs of matching tiles that are free (nothing on top, and an open left or right side). Any flower matches any flower, any season any season.
+- **Layouts:** Pyramid (80), Cross (68), Castle (74) and the traditional 144-tile Turtle turned on its side so it fits a portrait screen (tiles about 31 pt wide on an iPhone). The layout button cycles them; it switches at once on an untouched board, otherwise from the next game.
+- **Deals:** always solvable, built in reverse by placing pairs (each row grows outward from one tile so no gaps get trapped). Shuffle re-deals the remaining tiles, still solvable; the shuffle button flashes when no moves are left.
+- **Tiles:** original pixel-art faces for all 42 kinds (dots, bamboo, characters, winds, dragons, flowers, seasons).
+- **Input:** tap one tile, then its match. Blocked tiles are dimmed slightly and shake when tapped.
 - **Extras:** hint (flashes a pair) · shuffle · undo.
-- **Risk:** the full turtle is cramped on a portrait phone. Plan: rotate the layout or allow pinch-zoom, and test early.
+- **Toolbar:** tiles left · new · timer. **Stats:** played, won and best time per layout.
 
 ### 5.8 Bubble shooter
 - **Board:** a hex-packed field of coloured bubbles hanging from the top, 8 columns wide, with a launcher at the bottom.
