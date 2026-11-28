@@ -61,6 +61,8 @@ svg.px { display: block; width: 100%; height: 100%; image-rendering: pixelated; 
 }
 .btn:active:not(:disabled) { box-shadow: var(--pressed); padding: 13px 11px 11px 13px; }
 .btn:disabled svg { opacity: 0.35; }
+.btn.on { box-shadow: var(--pressed); background: var(--lite); }
+.btn[hidden] { display: none; }
 .btn:focus-visible { outline: 1px dotted #000; outline-offset: -7px; }
 
 /* ---------- seven-segment counter ---------- */

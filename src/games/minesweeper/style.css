@@ -1,0 +1,80 @@
+.ms-time { display: flex; align-items: center; gap: 6px; }
+.ms-record { width: 24px; height: 14px; visibility: hidden; }
+.ms-record.show { visibility: visible; }
+
+.ms-bottom { justify-content: space-between; }
+.ms-group { display: flex; gap: 6px; }
+
+/* Minesweeper scrolls natively when zoomed, so it needs pan gestures. */
+.area.ms-area { touch-action: pan-x pan-y; display: block; }
+
+.ms-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: grid;
+  /* "safe" keeps the top-left reachable when the board is bigger than the view. */
+  place-items: safe center;
+}
+.ms-scroll.zoomed {
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 8px;
+}
+
+.ms-board {
+  --cell: min(
+    calc((100cqw - 12px) / var(--cols)),
+    calc((100cqh - 12px) / var(--rows))
+  );
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--cell));
+  grid-auto-rows: var(--cell);
+  padding: 4px;
+  background: var(--face);
+  font-size: calc(var(--cell) * 0.62);
+  line-height: 1;
+}
+.zoomed .ms-board { --cell: 36px; }
+
+.ms-board .c {
+  display: grid;
+  place-items: center;
+  background-color: var(--face);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 66%;
+}
+
+/* hidden: raised bevel, scaled down a touch on small cells */
+.ms-board .h {
+  --bv: clamp(2px, calc(var(--cell) * 0.09), 4px);
+  box-shadow: inset calc(-1 * var(--bv)) calc(-1 * var(--bv)) var(--shadow), inset var(--bv) var(--bv) var(--hi);
+}
+.ms-board .f { background-image: var(--flag); }
+
+/* open or pressed: flat with grid lines */
+.ms-board .r, .ms-board .p {
+  box-shadow: inset 1px 1px var(--shadow);
+}
+.ms-board .m { background-image: var(--mine); }
+.ms-board .x { background-color: #ff0000; }
+.ms-board .wf { position: relative; }
+.ms-board .wf::after {
+  content: '';
+  position: absolute;
+  inset: 18%;
+  background:
+    linear-gradient(45deg, transparent 44%, #ff0000 44% 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, #ff0000 44% 56%, transparent 56%);
+}
+
+.n1 { color: #0000ff; }
+.n2 { color: #008000; }
+.n3 { color: #ff0000; }
+.n4 { color: #000080; }
+.n5 { color: #800000; }
+.n6 { color: #008080; }
+.n7 { color: #000000; }
+.n8 { color: #808080; }

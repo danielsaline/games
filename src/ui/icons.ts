@@ -50,6 +50,54 @@ export const ICONS = {
     [9, 5, 'kkkk'],
     [10, 4, 'k    k'],
   ]),
+  oh: face([
+    [4, 4, 'k'], [4, 9, 'k'],
+    [5, 4, 'k'], [5, 9, 'k'],
+    [8, 6, 'kk'],
+    [9, 5, 'k  k'],
+    [10, 5, 'k  k'],
+    [11, 6, 'kk'],
+  ]),
+  mine: pixelSvg([
+    '......k......',
+    '......k......',
+    '..k.kkkkk.k..',
+    '...kkkkkkk...',
+    '..kkwwkkkkk..',
+    '..kkwwkkkkk..',
+    'kkkkkkkkkkkkk',
+    '..kkkkkkkkk..',
+    '..kkkkkkkkk..',
+    '...kkkkkkk...',
+    '..k.kkkkk.k..',
+    '......k......',
+    '......k......',
+  ]),
+  flag: pixelSvg([
+    '.....rk.....',
+    '...rrrk.....',
+    '.rrrrrk.....',
+    '...rrrk.....',
+    '.....rk.....',
+    '......k.....',
+    '......k.....',
+    '....kkkk....',
+    '..kkkkkkkk..',
+  ]),
+  zoom: pixelSvg([
+    '..kkkk......',
+    '.kaaaak.....',
+    'kaawaaak....',
+    'kawaaaak....',
+    'kaaaaaak....',
+    'kaaaaaak....',
+    '.kaaaak.....',
+    '..kkkkkk....',
+    '.......kk...',
+    '........kk..',
+    '.........kk.',
+    '..........kk',
+  ]),
   close: pixelSvg([
     'kk....kk',
     'kkk..kkk',
@@ -93,3 +141,16 @@ export const ICONS = {
     'kkkkkkkkkkkk',
   ]),
 } as const;
+
+/** A little grid pictogram (cols × rows cells) used to pick a board size. */
+export function gridIcon(cols: number, rows: number, cell: number): string {
+  const w = cols * (cell + 1) + 1;
+  const h = rows * (cell + 1) + 1;
+  const out: string[] = [];
+  for (let y = 0; y < h; y++) {
+    let row = '';
+    for (let x = 0; x < w; x++) row += x % (cell + 1) === 0 || y % (cell + 1) === 0 ? 'k' : 'w';
+    out.push(row);
+  }
+  return pixelSvg(out);
+}
