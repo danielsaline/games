@@ -1,0 +1,60 @@
+.ck-count { display: flex; align-items: center; gap: 6px; }
+.ck-mini { width: 22px; height: 22px; }
+.ck-bottom { justify-content: space-between; }
+.ck-group { display: flex; gap: 6px; }
+
+.ck-board {
+  position: relative;
+  width: min(calc(100cqw - 8px), calc(100cqh - 8px));
+  aspect-ratio: 1;
+  padding: 4px;
+  background: var(--shadow);
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  touch-action: none;
+}
+
+.ck-sq { position: relative; display: grid; place-items: center; }
+.ck-sq.light { background: #dfdfdf; }
+.ck-sq.dark { background: #808080; }
+.ck-sq.dark.last { background: #6a6a9a; }
+.ck-sq.sel { box-shadow: inset 0 0 0 3px #ffff00; }
+.ck-sq.dest::after {
+  content: '';
+  width: 28%;
+  height: 28%;
+  background: #ffff00;
+  box-shadow: 0 0 0 2px #000;
+}
+.ck-sq.hintpulse { animation: ck-pulse 700ms steps(2, end); }
+@keyframes ck-pulse {
+  0%, 100% { box-shadow: inset 0 0 0 3px transparent; }
+  50% { box-shadow: inset 0 0 0 3px #ffff00; }
+}
+
+.ck-piece {
+  position: absolute;
+  inset: 8%;
+  pointer-events: none;
+}
+.ck-piece.dragging { z-index: 5; inset: 2%; }
+
+/* Moving piece animates over the board on its own layer. */
+.ck-anim {
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+}
+.ck-piece.ghost {
+  inset: auto;
+  left: 0;
+  top: 0;
+  width: 12.5%;
+  height: 12.5%;
+  padding: 1%;
+  transition: transform 130ms steps(3, end);
+  z-index: 4;
+}
+
+.ck-board.waiting { cursor: wait; }
