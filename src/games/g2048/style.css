@@ -1,0 +1,110 @@
+.face-btn { width: 52px; height: 52px; padding: 8px; }
+.face-btn:active:not(:disabled) { padding: 9px 7px 7px 9px; }
+
+.best { display: flex; align-items: center; gap: 6px; }
+.crown { width: 24px; height: 14px; flex: none; }
+
+/* Board fills the play area as the largest square that fits. */
+.g2048 {
+  position: relative;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+  background: var(--shadow);
+  container-type: inline-size;
+}
+
+.g2048-cell, .g2048-tile {
+  --gap: 2.6cqw;
+  --cell: calc((100cqw - 5 * var(--gap)) / 4);
+  position: absolute;
+  top: var(--gap);
+  left: var(--gap);
+  width: var(--cell);
+  height: var(--cell);
+  transform: translate(
+    calc(var(--c) * (var(--cell) + var(--gap))),
+    calc(var(--r) * (var(--cell) + var(--gap)))
+  );
+}
+
+.g2048-cell {
+  background: #a8a8a8;
+  box-shadow: inset 2px 2px #6a6a6a, inset -2px -2px #c8c8c8;
+}
+
+.g2048-tiles { position: absolute; inset: 0; }
+
+.g2048-tile {
+  transition: transform 100ms steps(4, end);
+  will-change: transform;
+}
+
+.g2048-face {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 11cqw;
+  line-height: 1;
+  color: #000;
+  background: var(--tile, #fff);
+  outline: 2px solid #000;
+  outline-offset: -1px;
+  box-shadow: inset -4px -4px rgba(0, 0, 0, 0.35), inset 4px 4px rgba(255, 255, 255, 0.7);
+}
+.g2048-face[data-len='3'] { font-size: 8cqw; }
+.g2048-face[data-len='4'] { font-size: 6cqw; }
+.g2048-face[data-len='5'] { font-size: 4.6cqw; }
+.g2048-face[data-len='6'] { font-size: 3.8cqw; }
+
+/* Limited retro palette, stepping up with value. */
+.g2048-face[data-v='2']    { --tile: #ffffff; }
+.g2048-face[data-v='4']    { --tile: #c0ffff; }
+.g2048-face[data-v='8']    { --tile: #00ffff; }
+.g2048-face[data-v='16']   { --tile: #00ff00; }
+.g2048-face[data-v='32']   { --tile: #ffff00; }
+.g2048-face[data-v='64']   { --tile: #ff8000; }
+.g2048-face[data-v='128']  { --tile: #ff0000; color: #fff; }
+.g2048-face[data-v='256']  { --tile: #ff00ff; color: #fff; }
+.g2048-face[data-v='512']  { --tile: #800080; color: #fff; }
+.g2048-face[data-v='1024'] { --tile: #0000ff; color: #fff; }
+.g2048-face[data-v='2048'] { --tile: #000080; color: #ffff00; }
+.g2048-face[data-v='4096'],
+.g2048-face[data-v='8192'] { --tile: #000000; color: #ffff00; }
+
+.g2048-face.spawn { animation: g2048-spawn 120ms steps(3, end) 100ms backwards; }
+.g2048-face.merge { animation: g2048-merge 140ms steps(3, end) 100ms backwards; z-index: 1; position: relative; }
+
+@keyframes g2048-spawn {
+  from { transform: scale(0.2); }
+  to { transform: scale(1); }
+}
+@keyframes g2048-merge {
+  0% { transform: scale(0.9); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.g2048-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6cqw;
+  background: rgba(192, 192, 192, 0.6);
+  /* 50% dither, era-appropriate translucency */
+  background-image: conic-gradient(rgba(0,0,0,0.25) 25%, transparent 0 50%, rgba(0,0,0,0.25) 0 75%, transparent 0);
+  background-size: 4px 4px;
+  z-index: 2;
+  touch-action: manipulation;
+}
+.g2048-overlay[hidden] { display: none; }
+.g2048-overlay-face { width: 28cqw; height: 28cqw; }
+.g2048-overlay-buttons { display: flex; gap: 4cqw; }
+
+@media (prefers-reduced-motion: reduce) {
+  .g2048-tile { transition: none; }
+  .g2048-face.spawn, .g2048-face.merge { animation: none; }
+}
