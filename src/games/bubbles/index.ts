@@ -67,6 +67,13 @@ export const bubbles: GameDef = {
     return !!s && !s.over && !s.won && s.shots > 0;
   },
   mount,
+  stats(store) {
+    const s: Stats = { best: 0, puzzles: {}, ...store.get<Stats>('stats') };
+    return [
+      { icon: ICONS.crown, chips: [{ value: s.best, digits: 6 }] },
+      { icon: ICONS.check, chips: [{ value: Object.keys(s.puzzles).length, digits: 2 }] },
+    ];
+  },
 };
 
 function mount(host: GameHost): GameInstance {

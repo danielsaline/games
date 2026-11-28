@@ -67,7 +67,13 @@ Home-screen name: **Games**. Hosted on GitHub Pages.
 **Shared controls (icon only)**
 `☺ new game` · `↶ undo` · `? hint` · `⚙ settings` · `▦ difficulty / size`
 
-**Global settings:** theme accent (felt colour etc.), reset stats.
+**Desktop tray** (bottom right of home): a stats button and a settings button.
+
+**Stats window:** one panel per game with icon-labelled counters (best times, wins, scores, puzzles solved); dashes mean "not yet".
+
+**Settings window:** desktop colour (six swatches, also used for the status bar) and reset all stats (tap once to arm, again within 3 s to confirm). Saved games are never touched.
+
+**Launch screens:** teal with the app icon, generated for every current iPhone size by `npm run icons`.
 
 **Persistence:** auto-save after every move. Reopening a game resumes it. Each game keeps its own stats (wins, best time or score, streak).
 

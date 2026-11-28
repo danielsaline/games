@@ -47,6 +47,15 @@ export const solitaire: GameDef = {
     return !!s && !s.won && s.state.moves > 0;
   },
   mount,
+  stats(store) {
+    const s: Stats = { played: 0, won: 0, ...store.get<Stats>('stats') };
+    return [
+      { icon: ICONS.play, chips: [{ value: s.played, digits: 4 }] },
+      { icon: ICONS.cool, chips: [{ value: s.won, digits: 4 }] },
+      { icon: ICONS.clock, chips: [{ value: s.bestTime }] },
+      { icon: ICONS.star, chips: [{ value: s.fewestMoves }] },
+    ];
+  },
 };
 
 function mount(host: GameHost): GameInstance {

@@ -78,6 +78,13 @@ export const mahjong: GameDef = {
     return !!s && !s.won && s.history.length > 0;
   },
   mount,
+  stats(store) {
+    const s = store.get<Stats>('stats') ?? {};
+    return [
+      { icon: ICONS.cool, chips: LAYOUTS.map((l) => ({ icon: layoutIcon(l), value: s[l.id]?.won ?? 0 })) },
+      { icon: ICONS.clock, chips: LAYOUTS.map((l) => ({ icon: layoutIcon(l), value: s[l.id]?.best })) },
+    ];
+  },
 };
 
 function mount(host: GameHost): GameInstance {

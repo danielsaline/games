@@ -27,6 +27,8 @@ function digitSvg(ch: string): string {
 export interface Counter {
   el: HTMLElement;
   set(n: number): void;
+  /** Shows dashes (no value yet). */
+  blank(): void;
 }
 
 export function counter(width: number): Counter {
@@ -43,6 +45,11 @@ export function counter(width: number): Counter {
     el.innerHTML = s.split('').map(digitSvg).join('');
     el.setAttribute('aria-label', String(v));
   };
+  const blank = () => {
+    current = '-'.repeat(width);
+    el.innerHTML = current.split('').map(digitSvg).join('');
+    el.setAttribute('aria-label', 'none');
+  };
   set(0);
-  return { el, set };
+  return { el, set, blank };
 }

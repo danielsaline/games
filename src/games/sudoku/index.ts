@@ -99,6 +99,14 @@ export const sudoku: GameDef = {
     return !!g && !g.won && g.values.some((v, i) => v && !g.given[i]);
   },
   mount,
+  stats(store) {
+    const s: Stats = { played: {}, won: {}, best: {}, ...store.get<Stats>('stats') };
+    const levels: Level[] = [1, 2, 3, 4];
+    return [
+      { icon: ICONS.cool, chips: levels.map((l) => ({ icon: tierIcon(l), value: s.won[l] ?? 0 })) },
+      { icon: ICONS.clock, chips: levels.map((l) => ({ icon: tierIcon(l), value: s.best[l] })) },
+    ];
+  },
 };
 
 function mount(host: GameHost): GameInstance {

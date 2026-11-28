@@ -28,6 +28,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg,woff2,json}'],
+        // Launch screens are only read by iOS when installing; keep them out of the offline cache.
+        globIgnores: ['splash/**'],
         navigateFallback: 'index.html',
       },
     }),

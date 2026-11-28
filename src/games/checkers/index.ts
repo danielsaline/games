@@ -89,6 +89,16 @@ export const checkers: GameDef = {
     return !!s && s.history.length > 0 && !outcome(s.state);
   },
   mount,
+  stats(store) {
+    const s = store.get<Stats>('stats') ?? {};
+    return ([1, 2, 3] as Level[]).map((l) => {
+      const r = s[l] ?? { w: 0, l: 0, d: 0 };
+      return {
+        icon: tierIcon(l),
+        chips: [{ icon: ICONS.cool, value: r.w }, { icon: ICONS.dead, value: r.l }, { icon: ICONS.oh, value: r.d }],
+      };
+    });
+  },
 };
 
 function mount(host: GameHost): GameInstance {

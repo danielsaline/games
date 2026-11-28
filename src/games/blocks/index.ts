@@ -50,6 +50,14 @@ export const blocks: GameDef = {
     return !!s && s.moves > 0;
   },
   mount,
+  stats(store) {
+    const p = store.get<Progress>('progress') ?? { solved: {} };
+    const ids = Object.keys(p.solved).map(Number);
+    return [
+      { icon: ICONS.check, chips: [{ value: ids.length, digits: 4 }] },
+      { icon: ICONS.star, chips: [{ value: ids.filter((i) => p.solved[i] <= ALL[i][1]).length, digits: 4 }] },
+    ];
+  },
 };
 
 function mount(host: GameHost): GameInstance {

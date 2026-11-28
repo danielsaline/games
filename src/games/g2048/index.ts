@@ -44,6 +44,9 @@ export const game2048: GameDef = {
     return !!s && !s.state.over && s.state.score > 0;
   },
   mount,
+  stats(store) {
+    return [{ icon: ICONS.crown, chips: [{ value: store.get<Stats>('stats')?.best ?? 0, digits: 6 }] }];
+  },
 };
 
 function mount(host: GameHost): GameInstance {

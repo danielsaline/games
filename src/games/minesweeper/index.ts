@@ -59,6 +59,11 @@ export const minesweeper: GameDef = {
     return SIZE_KEYS.some((k) => store.get<State>(saveKey(k))?.status === 'playing');
   },
   mount,
+  stats(store) {
+    const s = store.get<Stats>('stats') ?? { best: {} };
+    const sizeIcons = { S: gridIcon(2, 2, 4), M: gridIcon(4, 4, 2), L: gridIcon(4, 7, 2) };
+    return [{ icon: ICONS.clock, chips: SIZE_KEYS.map((k) => ({ icon: sizeIcons[k], value: s.best[k] })) }];
+  },
 };
 
 function mount(host: GameHost): GameInstance {
