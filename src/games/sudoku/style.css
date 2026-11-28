@@ -1,0 +1,96 @@
+.su-level svg { width: 22px; height: auto; }
+.su-bottom { justify-content: space-between; }
+.su-group { display: flex; gap: 6px; }
+
+.su-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 4px;
+}
+
+/* Square board that leaves room for the keypad below. */
+.su-board {
+  width: min(calc(100cqw - 8px), calc(100cqh - 70px));
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  padding: 2px;
+  background: #000;
+  box-shadow: 0 0 0 2px var(--shadow);
+  container-type: inline-size;
+}
+
+.su-box {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--shadow);
+}
+
+.su-cell {
+  background: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 6.4cqw;
+  line-height: 1;
+  color: #000;
+  position: relative;
+}
+.su-cell.user { color: #0000ff; }
+.su-cell.peer { background: #e4e4e4; }
+.su-cell.same { background: #ffff80; }
+.su-cell.sel { background: #000080; color: #fff; }
+.su-cell.sel.user { color: #ffff00; }
+.su-cell.wrong { color: #ff0000; }
+.su-cell.sel.wrong { color: #ff8080; }
+
+.su-notes {
+  position: absolute;
+  inset: 1px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  font-size: 2.9cqw;
+  color: #404040;
+}
+.su-notes span { display: grid; place-items: center; }
+.su-notes span.hl { background: #ffff00; color: #000; }
+.su-cell.sel .su-notes { color: #c0c0ff; }
+
+.su-keypad {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+  width: min(calc(100cqw - 8px), 420px);
+}
+.su-key {
+  appearance: none;
+  border: 0;
+  height: 48px;
+  background: var(--face);
+  box-shadow: var(--raised);
+  font-size: 18px;
+  padding: 0;
+}
+.su-key:active:not(:disabled) { box-shadow: var(--pressed); padding-top: 2px; }
+.su-key.done { color: #a0a0a0; }
+.su-keypad.pencil .su-key { font-size: 13px; color: #404040; }
+
+.su-menu {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 6;
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+}
+.su-menu .btn svg { width: 22px; height: auto; }
