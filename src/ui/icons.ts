@@ -98,6 +98,43 @@ export const ICONS = {
     '.........kk.',
     '..........kk',
   ]),
+  star: pixelSvg([
+    '.....k.....',
+    '....kyk....',
+    '....kyk....',
+    'kkkkyyykkkk',
+    'kyyyyyyyyyk',
+    '.kyyyyyyyk.',
+    '..kyyyyyk..',
+    '..kyykyyk..',
+    '.kyyk.kyyk.',
+    '.kyk...kyk.',
+    '.kk.....kk.',
+  ]),
+  left: pixelSvg([
+    '......kk',
+    '....kkkk',
+    '..kkkkkk',
+    'kkkkkkkk',
+    'kkkkkkkk',
+    '..kkkkkk',
+    '....kkkk',
+    '......kk',
+  ]),
+  hint: pixelSvg([
+    '...kkkkk...',
+    '..kyyyyyk..',
+    '.kyywyyyyk.',
+    '.kywyyyyyk.',
+    '.kyyyyyyyk.',
+    '.kyyyyyyyk.',
+    '..kyyyyyk..',
+    '...kyyyk...',
+    '...kdddk...',
+    '...kgggk...',
+    '...kdddk...',
+    '....kkk....',
+  ]),
   close: pixelSvg([
     'kk....kk',
     'kkk..kkk',
@@ -153,4 +190,21 @@ export function gridIcon(cols: number, rows: number, cell: number): string {
     out.push(row);
   }
   return pixelSvg(out);
+}
+
+/** Four ascending bars with the first `n` filled: a difficulty level. */
+export function tierIcon(n: number): string {
+  const H = 11;
+  const rows: string[] = [];
+  for (let y = 0; y < H; y++) {
+    let row = '';
+    for (let bar = 0; bar < 4; bar++) {
+      const height = 5 + bar * 2;
+      const on = y >= H - height;
+      const ch = !on ? '.' : bar < n ? 'k' : 'd';
+      row += ch + ch + (bar < 3 ? '.' : '');
+    }
+    rows.push(row);
+  }
+  return pixelSvg(rows);
 }

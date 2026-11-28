@@ -66,7 +66,7 @@ function mount(host: GameHost): GameInstance {
 
   // ----- board -----
   const tilesLayer = h('div.g2048-tiles');
-  const overlay = h('div.g2048-overlay');
+  const overlay = h('div.overlay');
   const board = h('div.g2048.well', {}, ...Array.from({ length: SIZE * SIZE }, (_, i) => {
     const cell = h('div.g2048-cell');
     cell.style.setProperty('--r', String(Math.floor(i / SIZE)));
@@ -153,9 +153,9 @@ function mount(host: GameHost): GameInstance {
     overlay.replaceChildren();
     overlay.hidden = !(showWin || state.over);
     if (overlay.hidden) return;
-    const big = h('div.g2048-overlay-face');
+    const big = h('div.overlay-face');
     big.innerHTML = state.over ? ICONS.dead : ICONS.cool;
-    const buttons = h('div.g2048-overlay-buttons');
+    const buttons = h('div.overlay-buttons');
     if (showWin) {
       buttons.append(iconButton(ICONS.play, 'Keep playing', () => {
         state = { ...state, keepPlaying: true };

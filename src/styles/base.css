@@ -172,3 +172,24 @@ svg.px { display: block; width: 100%; height: 100%; image-rendering: pixelated; 
   container-type: size;
   touch-action: none;
 }
+
+/* ---------- in-game overlay (win / lose) ---------- */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: rgba(192, 192, 192, 0.6);
+  /* 50% dither, era-appropriate translucency */
+  background-image: conic-gradient(rgba(0,0,0,0.25) 25%, transparent 0 50%, rgba(0,0,0,0.25) 0 75%, transparent 0);
+  background-size: 4px 4px;
+  z-index: 5;
+  touch-action: manipulation;
+}
+.overlay[hidden] { display: none; }
+.overlay-face { width: 112px; height: 112px; }
+.overlay-buttons { display: flex; gap: 16px; }

@@ -85,25 +85,6 @@
   100% { transform: scale(1); }
 }
 
-.g2048-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6cqw;
-  background: rgba(192, 192, 192, 0.6);
-  /* 50% dither, era-appropriate translucency */
-  background-image: conic-gradient(rgba(0,0,0,0.25) 25%, transparent 0 50%, rgba(0,0,0,0.25) 0 75%, transparent 0);
-  background-size: 4px 4px;
-  z-index: 2;
-  touch-action: manipulation;
-}
-.g2048-overlay[hidden] { display: none; }
-.g2048-overlay-face { width: 28cqw; height: 28cqw; }
-.g2048-overlay-buttons { display: flex; gap: 4cqw; }
-
 @media (prefers-reduced-motion: reduce) {
   .g2048-tile { transition: none; }
   .g2048-face.spawn, .g2048-face.merge { animation: none; }
